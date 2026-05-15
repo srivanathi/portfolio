@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srivanathi — Digital Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --c1: #CCD5AE;   /* sage green */
+    --c2: #E0E5B6;   /* yellow-green */
+    --c3: #FAEDCE;   /* warm peach-cream */
+    --c4: #FEFAE0;   /* lightest cream */
+    --acc: #8A9A5B;  /* deeper olive — accent/text */
+    --ink: #2C3020;
+    --mist: #7A7F5E;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--c4);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 5%;
+    background: rgba(254,250,224,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(138,154,91,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--mist);
+    text-decoration: none;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--acc); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5% 5rem;
+    gap: 4rem;
+    background: var(--c4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: -10%; right: -5%;
+    width: 55%; height: 120%;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(204,213,174,0.45) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(224,229,182,0.3) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--acc);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--acc);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .hero-name em { font-style: italic; color: var(--acc); }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 300;
+    color: var(--mist);
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: #4A5030;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 2rem;
+    background: var(--acc);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .hero-cta::after { content: '→'; transition: transform 0.3s; }
+  .hero-cta:hover {
+    background: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(138,154,91,0.4);
+  }
+  .hero-cta:hover::after { transform: translateX(4px); }
+
+  /* Hero Visual — decorative botanical card, no stats */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-card {
+    width: 340px; height: 400px;
+    background: linear-gradient(145deg, var(--c1) 0%, var(--c2) 60%, var(--c3) 100%);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 20px 20px 60px rgba(44,48,32,0.16);
+    animation: float 6s ease-in-out infinite;
+    position: relative;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+    50%       { transform: translateY(-14px) rotate(-1.2deg); }
+  }
+
+  .hero-card-inner {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-card-inner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--acc), var(--c1), var(--c2));
+  }
+
+  /* decorative leaf rings */
+  .hero-card-inner::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 30px solid rgba(255,255,255,0.18);
+    pointer-events: none;
+  }
+
+  .hero-avatar {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--acc), var(--c1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 8px 28px rgba(44,48,32,0.2);
+  }
+
+  .hero-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-card-subtitle {
+    font-size: 0.78rem;
+    color: #4A5030;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+  }
+
+  .hero-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .hc-tag {
+    font-size: 0.68rem;
+    padding: 0.28rem 0.8rem;
+    background: rgba(255,255,255,0.55);
+    color: var(--ink);
+    letter-spacing: 0.07em;
+    border-radius: 1px;
+  }
+
+  /* SHARED */
+  section { padding: 7rem 5%; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--acc);
+    margin-bottom: 1rem;
+  }
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 22px; height: 1px;
+    background: var(--acc);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: var(--acc); }
+
+  .section-subtitle {
+    font-size: 0.92rem;
+    color: var(--mist);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--c3); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--c4);
+    padding: 2rem 1.8rem;
+    border-left: 3px solid var(--acc);
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 0;
+    background: linear-gradient(to top, rgba(138,154,91,0.08), transparent);
+    transition: height 0.35s;
+  }
+  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(44,48,32,0.1); }
+  .skill-card:hover::after { height: 100%; }
+
+  .skill-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+
+  .skill-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+  .skill-card p { font-size: 0.82rem; line-height: 1.75; color: var(--mist); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--c2); }
+
+  .exp-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .exp-card {
+    background: var(--c4);
+    padding: 2.2rem 2rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.35s;
+    box-shadow: 0 2px 12px rgba(44,48,32,0.06);
+  }
+  .exp-card:hover {
+    border-bottom-color: var(--acc);
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(44,48,32,0.1);
+  }
+
+  .exp-brand-badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    background: var(--c1);
+    color: var(--ink);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .exp-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-card .exp-role {
+    font-size: 0.78rem;
+    color: var(--acc);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .exp-card p { font-size: 0.86rem; line-height: 1.8; color: #4A5030; margin-bottom: 1.5rem; }
+
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .exp-tag {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.7rem;
+    background: var(--c3);
+    color: var(--ink);
+    letter-spacing: 0.06em;
+  }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--ink); }
+  #testimonials .section-title { color: var(--c4); }
+  #testimonials .section-subtitle { color: rgba(254,250,224,0.5); }
+  #testimonials .section-tag { color: var(--c2); }
+  #testimonials .section-tag::before { background: var(--c2); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(204,213,174,0.2);
+    padding: 2.2rem 2rem;
+    transition: all 0.35s;
+  }
+  .testi-card::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: var(--c1);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+  }
+  .testi-card:hover {
+    background: rgba(204,213,174,0.07);
+    border-color: rgba(204,213,174,0.4);
+    transform: translateY(-4px);
+  }
+
+  .testi-card p {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: rgba(254,250,224,0.78);
+    margin-bottom: 1.8rem;
+    font-style: italic;
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 0.9rem; }
+
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--acc), var(--c1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .testi-info strong { display: block; font-size: 0.82rem; font-weight: 500; color: var(--c4); margin-bottom: 0.15rem; }
+  .testi-info span { font-size: 0.72rem; color: var(--c2); letter-spacing: 0.08em; }
+
+  /* WHY */
+  #why { background: var(--c1); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .why-item {
+    padding: 2rem 1.8rem;
+    background: var(--c4);
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .why-item:hover { background: var(--acc); transform: translateY(-4px); }
+  .why-item:hover h4, .why-item:hover p { color: white; }
+
+  .why-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(138,154,91,0.22);
+    line-height: 1;
+    margin-bottom: 0.8rem;
+    transition: color 0.3s;
+  }
+  .why-item:hover .why-num { color: rgba(255,255,255,0.22); }
+
+  .why-item h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+    transition: color 0.3s;
+  }
+  .why-item p { font-size: 0.8rem; line-height: 1.75; color: var(--mist); transition: color 0.3s; }
+
+  /* CONTACT */
+  #contact { background: var(--c4); text-align: center; padding: 7rem 5%; }
+  #contact .section-tag { justify-content: center; }
+  #contact .section-tag::before { display: none; }
+  #contact .section-tag::after { content: ''; display: block; width: 22px; height: 1px; background: var(--acc); }
+  #contact .section-title { text-align: center; }
+  #contact .section-subtitle { text-align: center; margin: 0 auto 3rem; }
+
+  .contact-cards {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 2.2rem;
+    background: var(--c3);
+    min-width: 240px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .contact-card:hover {
+    border-bottom-color: var(--acc);
+    background: var(--c2);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(44,48,32,0.08);
+  }
+
+  .cc-icon { font-size: 1.3rem; }
+  .cc-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mist); margin-bottom: 0.15rem; }
+  .cc-value { font-size: 0.9rem; color: var(--ink); font-weight: 500; }
+
+  footer {
+    background: var(--ink);
+    padding: 2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer .nav-logo { color: var(--c4); }
+  footer p { font-size: 0.75rem; color: rgba(254,250,224,0.3); letter-spacing: 0.06em; }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-desc { margin: 0 auto 2.5rem; }
+    .hero-visual { display: none; }
+    .exp-layout { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Srivanathi</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-text fade-up">
+    <div class="hero-eyebrow">Digital Marketing Specialist</div>
+    <h1 class="hero-name">Sri<em>vanathi</em></h1>
+    <p class="hero-title">Brand Growth · Social Media · Meta Ads</p>
+    <p class="hero-desc">I help brands find their voice online — crafting campaigns that attract real audiences, generate quality leads, and build communities people genuinely love being part of.</p>
+    <a href="#contact" class="hero-cta">Let's Work Together</a>
+  </div>
+
+  <div class="hero-visual fade-up" style="transition-delay:0.2s">
+    <div class="hero-card">
+      <div class="hero-card-inner">
+        <div class="hero-avatar">S</div>
+        <h3>Srivanathi</h3>
+        <p class="hero-card-subtitle">Digital Marketer</p>
+        <div class="hero-card-tags">
+          <span class="hc-tag">Social Media</span>
+          <span class="hc-tag">Meta Ads</span>
+          <span class="hc-tag">Google Ads</span>
+          <span class="hc-tag">Branding</span>
+          <span class="hc-tag">Lead Generation</span>
+          <span class="hc-tag">Content Strategy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="skills-header fade-up">
+    <div class="section-tag">What I Do</div>
+    <h2 class="section-title">Skills & <em>Expertise</em></h2>
+    <p class="section-subtitle">A full-stack digital marketing toolkit built for modern brands — from scroll-stopping content to data-driven paid campaigns.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-icon">📱</div>
+      <h4>Social Media Marketing</h4>
+      <p>Strategy, content calendars, and community management across Instagram, Facebook, and more — building engaged audiences from scratch.</p>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.07s">
+      <div class="skill-icon">🎯</div>
+      <h4>Meta Ads</h4>
+      <p>Performance-focused ad campaigns on Facebook & Instagram — targeting, creative testing, and budget optimisation to maximise ROI.</p>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.13s">
+      <div class="skill-icon">🔍</div>
+      <h4>Google Ads</h4>
+      <p>Search, display, and shopping campaigns on Google — reaching high-intent audiences at the exact moment they're ready to act.</p>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.18s">
+      <div class="skill-icon">✍️</div>
+      <h4>Content Strategy</h4>
+      <p>Storytelling-led content that resonates with target audiences — captions, reels scripts, campaigns, and brand narratives.</p>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.23s">
+      <div class="skill-icon">🌟</div>
+      <h4>Branding</h4>
+      <p>Building cohesive brand identities online — tone of voice, visual consistency, and positioning that makes brands unforgettable.</p>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.28s">
+      <div class="skill-icon">🚀</div>
+      <h4>Lead Generation</h4>
+      <p>Designing smart funnels and campaigns that convert cold audiences into warm leads and paying customers.</p>
+    </div>
+    <div class="skill-card fade-up" style="transition-delay:0.33s">
+      <div class="skill-icon">📊</div>
+      <h4>Analytics & Reporting</h4>
+      <p>Tracking what matters — reach, engagement, conversions — and using data to continually refine strategy for better results.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="fade-up">
+    <div class="section-tag">My Work</div>
+    <h2 class="section-title">Work <em>Experience</em></h2>
+    <p class="section-subtitle">Partnered with three distinct brands to grow their digital presence — each with unique challenges, audiences, and goals.</p>
+  </div>
+  <div class="exp-layout">
+    <div class="exp-card fade-up">
+      <span class="exp-brand-badge">Café & Hospitality</span>
+      <h3>Coffee Club</h3>
+      <p class="exp-role">Digital Marketer</p>
+      <p>Transformed a local café's online presence through loyalty campaigns, Instagram growth strategy, and community-first content. Tripled the Instagram following within six weeks and brought a steady stream of new customers through the door.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">Social Media</span>
+        <span class="exp-tag">Loyalty Campaign</span>
+        <span class="exp-tag">Branding</span>
+        <span class="exp-tag">Lead Gen</span>
+      </div>
+    </div>
+    <div class="exp-card fade-up" style="transition-delay:0.1s">
+      <span class="exp-brand-badge">Fashion & Clothing</span>
+      <h3>Tukil Clothing</h3>
+      <p class="exp-role">Digital Marketer</p>
+      <p>Elevated an online fashion brand through high-end content creation, Meta Ads, and DM-to-sales conversion strategy. Doubled website traffic, turned DMs into actual sales, and built a premium visual identity worthy of a fashion magazine.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">Meta Ads</span>
+        <span class="exp-tag">Content Creation</span>
+        <span class="exp-tag">Fashion Branding</span>
+        <span class="exp-tag">E-commerce</span>
+      </div>
+    </div>
+    <div class="exp-card fade-up" style="transition-delay:0.2s">
+      <span class="exp-brand-badge">Skincare & Beauty</span>
+      <h3>Buttertint</h3>
+      <p class="exp-role">Digital Marketer</p>
+      <p>Helped a small skincare brand build genuine emotional connection with customers through storytelling-driven content. Turned a skeptical founder into a believer — growing brand trust, audience, and sales for a product people now truly care about.</p>
+      <div class="exp-tags">
+        <span class="exp-tag">Storytelling</span>
+        <span class="exp-tag">Content Strategy</span>
+        <span class="exp-tag">Brand Identity</span>
+        <span class="exp-tag">Skincare</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="fade-up">
+    <div class="section-tag">Client Love</div>
+    <h2 class="section-title">What my clients <em>say</em></h2>
+    <p class="section-subtitle">Real words from real brands — because results speak louder than promises.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <p>We'd been struggling to get new customers through the door, and within six weeks of working with her, we had new leads and our Instagram following tripled. Her loyalty card campaign was genius — simple but incredibly effective. She genuinely understood our brand and made it shine online.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">CC</div>
+        <div class="testi-info"><strong>Coffee Club</strong><span>Café Client</span></div>
+      </div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.1s">
+      <p>Working with Vanathi was one of the best decisions we made for Tukil. She doesn't just run ads — she truly gets the brand. Our online store traffic more than doubled, our DMs turned into actual sales, and the content she helped us create looked like something from a professional fashion magazine. She's brilliant.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">TK</div>
+        <div class="testi-info"><strong>Tukil Clothing</strong><span>Fashion Client</span></div>
+      </div>
+    </div>
+    <div class="testi-card fade-up" style="transition-delay:0.2s">
+      <p>I was skeptical about investing in digital marketing for a small skincare brand, but she proved me completely wrong. Her storytelling approach to our content made customers feel genuinely connected to the Butter Tint brand. Absolutely worth every penny.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">BT</div>
+        <div class="testi-info"><strong>Buttertint</strong><span>Skincare Client</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="fade-up" style="text-align:center">
+    <div class="section-tag" style="justify-content:center; gap:0.7rem">
+      <span style="width:22px;height:1px;background:var(--acc);display:inline-block"></span>
+      Why Work With Me
+      <span style="width:22px;height:1px;background:var(--acc);display:inline-block"></span>
+    </div>
+    <p class="section-subtitle" style="margin:0.6rem auto 3.5rem">Not just another marketer — a genuine brand partner who cares about your growth.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-item fade-up">
+      <div class="why-num">01</div>
+      <h4>Brand-First Thinking</h4>
+      <p>I learn your brand before running a single campaign. Every piece of content feels like you, not a template.</p>
+    </div>
+    <div class="why-item fade-up" style="transition-delay:0.1s">
+      <div class="why-num">02</div>
+      <h4>Real Results</h4>
+      <p>From tripling followers to doubling web traffic, I focus on metrics that actually move your business forward.</p>
+    </div>
+    <div class="why-item fade-up" style="transition-delay:0.15s">
+      <div class="why-num">03</div>
+      <h4>Tailored Strategies</h4>
+      <p>No copy-paste plans. Every strategy is custom-made for your brand's specific goals and audience.</p>
+    </div>
+    <div class="why-item fade-up" style="transition-delay:0.2s">
+      <div class="why-num">04</div>
+      <h4>Full-Funnel Vision</h4>
+      <p>From awareness to conversion — I connect all the dots so your marketing works as one seamless system.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2 class="section-title">Let's grow your <em>brand</em> together</h2>
+  <p class="section-subtitle">Ready to take your digital presence to the next level? I'd love to hear about your brand and how I can help.</p>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="cc-icon">📞</div>
+      <div>
+        <div class="cc-label">Phone</div>
+        <div class="cc-value">+91 99446 11525</div>
+      </div>
+    </div>
+    <div class="contact-card">
+      <div class="cc-icon">✉️</div>
+      <div>
+        <div class="cc-label">Email</div>
+        <div class="cc-value">srivanathiashok@gmail.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="nav-logo">Srivanathi</div>
+  <p>© 2025 Srivanathi · Digital Marketing Specialist</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+        observer.unobserve(el.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
